@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Права Человека</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Mulish:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1A237E;
+    --gold: #F9A825;
+    --light: #f5f6ff;
+    --white: #ffffff;
+    --text: #1a1a2e;
+    --muted: #5c6bc0;
+    --soft: #E8EAF6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Mulish', sans-serif;
+    background: var(--light);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(249,168,37,0.12) 0%, transparent 70%);
+    top: -150px; right: -150px;
+    animation: pulse 7s ease-in-out infinite;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(92,107,192,0.18) 0%, transparent 70%);
+    bottom: -100px; left: -100px;
+    animation: pulse 9s ease-in-out infinite reverse;
+  }
+
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+  }
+
+  .hero-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    z-index: 1;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.0;
+    z-index: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 span { color: var(--gold); }
+
+  .hero p {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    max-width: 500px;
+    line-height: 1.75;
+    z-index: 1;
+    margin-bottom: 3rem;
+  }
+
+  .scroll-hint {
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.35);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .scroll-hint .line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: lineAnim 2s ease-in-out infinite;
+  }
+
+  @keyframes lineAnim {
+    0% { transform: scaleY(0); transform-origin: top; opacity:1; }
+    50% { transform: scaleY(1); transform-origin: top; opacity:1; }
+    51% { transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; opacity:0; }
+  }
+
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(26,35,126,0.96);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+    padding: 0.9rem 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.8rem;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 24px rgba(26,35,126,0.25);
+  }
+
+  nav a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--gold); }
+
+  .section {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+
+  .section.visible { opacity: 1; transform: translateY(0); }
+
+  .section-num {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 4vw, 2.9rem);
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 1.4rem;
+    line-height: 1.2;
+  }
+
+  .divider {
+    width: 55px; height: 4px;
+    background: var(--gold);
+    margin-bottom: 1.5rem;
+    border-radius: 2px;
+  }
+
+  .section > p {
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: #3a3a5c;
+    max-width: 740px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+    gap: 1.4rem;
+    margin-top: 2.2rem;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.8rem;
+    box-shadow: 0 3px 20px rgba(26,35,126,0.08);
+    border-left: 4px solid var(--gold);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 36px rgba(26,35,126,0.14);
+  }
+
+  .card .icon { font-size: 1.8rem; margin-bottom: 0.7rem; display: block; }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 0.6rem;
+  }
+
+  .card p { font-size: 0.93rem; line-height: 1.7; color: #555; }
+
+  .def-box {
+    background: var(--navy);
+    border-radius: 20px;
+    padding: 2.8rem 3rem;
+    margin-top: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .def-box::before {
+    content: '«»';
+    position: absolute;
+    font-size: 14rem;
+    color: rgba(249,168,37,0.06);
+    top: -3rem; left: 1rem;
+    font-family: serif;
+    line-height: 1;
+  }
+
+  .def-box p {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+    font-weight: 300;
+  }
+
+  .def-box p strong { color: var(--gold); font-weight: 700; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.4rem;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 620px) { .two-col { grid-template-columns: 1fr; } }
+
+  .col-block {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 3px 20px rgba(26,35,126,0.07);
+  }
+
+  .col-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .col-block ul { list-style: none; }
+
+  .col-block ul li {
+    font-size: 0.95rem;
+    color: #444;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid #f0f0f8;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .col-block ul li::before {
+    content: '→';
+    color: var(--gold);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .principles {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .principle {
+    flex: 1;
+    min-width: 160px;
+    background: var(--navy);
+    border-radius: 14px;
+    padding: 1.5rem 1.2rem;
+    text-align: center;
+    transition: transform 0.2s;
+  }
+
+  .principle:hover { transform: translateY(-4px); }
+  .principle .big { font-size: 2rem; margin-bottom: 0.5rem; }
+
+  .principle h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .principle p { font-size: 0.82rem; color: rgba(255,255,255,0.65); line-height: 1.5; }
+
+  .quote-block {
+    background: linear-gradient(135deg, var(--navy) 0%, #283593 100%);
+    border-radius: 20px;
+    padding: 3rem;
+    margin: 4rem auto;
+    max-width: 860px;
+    text-align: center;
+  }
+
+  .quote-block blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+    color: var(--white);
+    line-height: 1.65;
+    font-style: italic;
+  }
+
+  .quote-block cite {
+    display: block;
+    margin-top: 1.2rem;
+    font-size: 0.82rem;
+    font-style: normal;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .oblig {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem;
+    margin-top: 2rem;
+  }
+
+  .oblig-item {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 1.6rem;
+    box-shadow: 0 3px 16px rgba(26,35,126,0.07);
+    text-align: center;
+  }
+
+  .oblig-item .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .oblig-item h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+  }
+
+  .oblig-item p { font-size: 0.85rem; color: #666; line-height: 1.5; }
+
+  .sep {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(92,107,192,0.25), transparent);
+    margin: 0 2rem;
+  }
+
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 2.2rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+  }
+
+  footer strong { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-tag">Обществознание · Конспект</div>
+  <h1>Права<br><span>Человека</span></h1>
+  <p>Что это такое, какие бывают, кто обязан их соблюдать и как они защищаются.</p>
+  <div class="scroll-hint">
+    <div class="line"></div>
+    листай вниз
+  </div>
+</section>
+
+<nav>
+  <a href="#what">Понятие</a>
+  <a href="#properties">Свойства</a>
+  <a href="#types">Виды</a>
+  <a href="#civil">Гражданские</a>
+  <a href="#social">Социальные</a>
+  <a href="#duties">Обязанности</a>
+  <a href="#protection">Защита</a>
+  <a href="#summary">Итог</a>
+</nav>
+
+<section class="section" id="what">
+  <div class="section-num">Слайд 01</div>
+  <h2>Что такое права человека?</h2>
+  <div class="divider"></div>
+  <p>Права человека — это охраняемые законом возможности человека действовать определённым образом или требовать определённого поведения от государства и других людей.</p>
+  <div class="def-box">
+    <p><strong>Права человека</strong> — базовые свободы и гарантии, принадлежащие каждому <strong>от рождения</strong>, независимо от гражданства, пола, расы или религии. Государство <strong>не дарит</strong> эти права — оно обязано их <strong>признавать и защищать</strong>.</p>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="section" id="properties">
+  <div class="section-num">Слайд 02</div>
+  <h2>Главные свойства прав человека</h2>
+  <div class="divider"></div>
+  <p>Права человека обладают особыми характеристиками, которые отличают их от обычных законов и правил.</p>
+  <div class="principles">
+    <div class="principle">
+      <div class="big">🌍</div>
+      <h4>Универсальность</h4>
+      <p>Принадлежат каждому человеку на планете без исключений</p>
+    </div>
+    <div class="principle">
+      <div class="big">🔒</div>
+      <h4>Неотчуждаемость</h4>
+      <p>Нельзя отобрать, продать или передать другому человеку</p>
+    </div>
+    <div class="principle">
+      <div class="big">🔗</div>
+      <h4>Неделимость</h4>
+      <p>Все права равно важны — нельзя соблюдать одни и игнорировать другие</p>
+    </div>
+    <div class="principle">
+      <div class="big">⚖️</div>
+      <h4>Равенство</h4>
+      <p>Все люди имеют одинаковые права вне зависимости от статуса</p>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="section" id="types">
+  <div class="section-num">Слайд 03</div>
+  <h2>Виды прав человека</h2>
+  <div class="divider"></div>
+  <p>Все права делятся на группы в зависимости от того, какую сферу жизни они защищают.</p>
+  <div class="cards">
+    <div class="card">
+      <span class="icon">🛡️</span>
+      <h3>Гражданские права</h3>
+      <p>Защищают личность от произвола государства. Право на жизнь, свободу, неприкосновенность, справедливый суд.</p>
+    </div>
+    <div class="card">
+      <span class="icon">🗳️</span>
+      <h3>Политические права</h3>
+      <p>Позволяют участвовать в управлении государством. Право голосовать, создавать партии, выражать мнение.</p>
+    </div>
+    <div class="card">
+      <span class="icon">💼</span>
+      <h3>Экономические права</h3>
+      <p>Право на труд, справедливую оплату, собственность и защиту от эксплуатации.</p>
+    </div>
+    <div class="card">
+      <span class="icon">🏥</span>
+      <h3>Социальные права</h3>
+      <p>Право на образование, медицину, жильё и социальное обеспечение.</p>
+    </div>
+    <div class="card">
+      <span class="icon">🎭</span>
+      <h3>Культурные права</h3>
+      <p>Право на участие в культурной жизни, пользование достижениями науки и искусства.</p>
+    </div>
+    <div class="card">
+      <span class="icon">🌿</span>
+      <h3>Экологические права</h3>
+      <p>Право на благоприятную окружающую среду и достоверную информацию о её состоянии.</p>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="section" id="civil">
+  <div class="section-num">Слайд 04</div>
+  <h2>Гражданские и политические права</h2>
+  <div class="divider"></div>
+  <p>Эти права защищают человека от вмешательства государства в личную жизнь и дают возможность участвовать в политике.</p>
+  <div class="two-col">
+    <div class="col-block">
+      <h3>🛡️ Гражданские</h3>
+      <ul>
+        <li>Право на жизнь</li>
+        <li>Личная неприкосновенность</li>
+        <li>Свобода слова и мнений</li>
+        <li>Свобода совести и религии</li>
+        <li>Справедливый суд</li>
+        <li>Тайна переписки</li>
+        <li>Свобода передвижения</li>
+      </ul>
+    </div>
+    <div class="col-block">
+      <h3>🗳️ Политические</h3>
+      <ul>
+        <li>Право голосовать на выборах</li>
+        <li>Право быть избранным</li>
+        <li>Свобода собраний и митингов</li>
+        <li>Право создавать партии и союзы</li>
+        <li>Право на обращение в органы власти</li>
+        <li>Свобода печати и СМИ</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="section" id="social">
+  <div class="section-num">Слайд 05</div>
+  <h2>Социальные и экономические права</h2>
+  <div class="divider"></div>
+  <p>Государство обязано активно создавать условия для их реализации, а не просто «не мешать».</p>
+  <div class="two-col">
+    <div class="col-block">
+      <h3>💼 Экономические</h3>
+      <ul>
+        <li>Право на труд и выбор профессии</li>
+        <li>Справедливая оплата труда</li>
+        <li>Право на собственность</li>
+        <li>Защита от безработицы</li>
+        <li>Право на отдых и отпуск</li>
+      </ul>
+    </div>
+    <div class="col-block">
+      <h3>🏥 Социальные</h3>
+      <ul>
+        <li>Право на образование</li>
+        <li>Право на медицинскую помощь</li>
+        <li>Право на жильё</li>
+        <li>Социальное обеспечение (пенсии, пособия)</li>
+        <li>Защита материнства и детства</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="section" id="duties">
+  <div class="section-num">Слайд 06</div>
+  <h2>Права и обязанности — две стороны одной медали</h2>
+  <div class="divider"></div>
+  <p>Права неотделимы от обязанностей. Пользуясь своими правами, человек обязан уважать права других и выполнять обязанности перед обществом.</p>
+  <div class="oblig">
+    <div class="oblig-item">
+      <div class="num">01</div>
+      <h4>Соблюдать законы</h4>
+      <p>Исполнять требования Конституции и законов страны</p>
+    </div>
+    <div class="oblig-item">
+      <div class="num">02</div>
+      <h4>Платить налоги</h4>
+      <p>Обеспечивать финансирование общественных нужд</p>
+    </div>
+    <div class="oblig-item">
+      <div class="num">03</div>
+      <h4>Уважать других</h4>
+      <p>Не нарушать права и свободы других людей</p>
+    </div>
+    <div class="oblig-item">
+      <div class="num">04</div>
+      <h4>Защищать Родину</h4>
+      <p>Воинская обязанность перед государством</p>
+    </div>
+    <div class="oblig-item">
+      <div class="num">05</div>
+      <h4>Беречь природу</h4>
+      <p>Сохранять окружающую среду для будущих поколений</p>
+    </div>
+    <div class="oblig-item">
+      <div class="num">06</div>
+      <h4>Получить образование</h4>
+      <p>Основное общее образование обязательно для каждого</p>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="section" id="protection">
+  <div class="section-num">Слайд 07</div>
+  <h2>Как защищаются права человека?</h2>
+  <div class="divider"></div>
+  <p>Если права нарушены — есть конкретные способы их защитить. Защита действует на нескольких уровнях.</p>
+  <div class="cards">
+    <div class="card" style="border-left-color:#5c6bc0">
+      <span class="icon">📜</span>
+      <h3>Конституция</h3>
+      <p>Основной закон страны закрепляет права и свободы граждан. Все остальные законы не могут им противоречить.</p>
+    </div>
+    <div class="card" style="border-left-color:#5c6bc0">
+      <span class="icon">🏛️</span>
+      <h3>Суд</h3>
+      <p>Каждый имеет право обратиться в суд. Конституционный суд проверяет законы на соответствие Конституции.</p>
+    </div>
+    <div class="card" style="border-left-color:#5c6bc0">
+      <span class="icon">🧑‍⚖️</span>
+      <h3>Уполномоченный по правам человека</h3>
+      <p>Омбудсмен — специальный орган, принимающий жалобы граждан на нарушения их прав.</p>
+    </div>
+    <div class="card" style="border-left-color:#5c6bc0">
+      <span class="icon">🌐</span>
+      <h3>Международные органы</h3>
+      <p>Если в стране не помогли — можно обратиться в Комитет ООН по правам человека.</p>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<div class="quote-block">
+  <blockquote>«Все люди рождаются свободными и равными в своём достоинстве и правах»</blockquote>
+  <cite>Статья 1 — Всеобщая декларация прав человека, ООН 1948</cite>
+</div>
+
+<section class="section" id="summary">
+  <div class="section-num">Слайд 08</div>
+  <h2>Итог: что нужно знать</h2>
+  <div class="divider"></div>
+  <p>Права человека — универсальны, неотчуждаемы и неделимы. Государство обязано их защищать, а человек — уважать права других.</p>
+  <div class="cards" style="margin-top:2.2rem">
+    <div class="card">
+      <span class="icon">📌</span>
+      <h3>Ключевое определение</h3>
+      <p>Права человека — охраняемые законом возможности действовать определённым образом или требовать этого от государства.</p>
+    </div>
+    <div class="card">
+      <span class="icon">📋</span>
+      <h3>Виды прав</h3>
+      <p>Гражданские, политические, экономические, социальные, культурные и экологические.</p>
+    </div>
+    <div class="card">
+      <span class="icon">⚡</span>
+      <h3>Главный принцип</h3>
+      <p>Права и обязанности неразрывны. Свобода одного заканчивается там, где начинается свобода другого.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Конспект · <strong>Права Человека</strong> · Обществознание</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.section').forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
